@@ -137,3 +137,15 @@ test('player-created tokens inherit only the GM prototype selection',async()=>{
   const publisher=new GMRevealPublisher();publisher.queue(doc,{visibility:true,authority:prototype});await publisher.flush();
   assert.deepEqual(publishedEntries(doc),[{element:'fire',code:'RS'}]);
 });
+
+test('V14 out-of-level indicators, secret tokens and filtered tokens show no affinity plate',()=>{
+  const token={parent:{},visible:true,isVisible:true,document:{includedInLevel:level=>level.id==='ground'}};
+  globalThis.canvas={level:{id:'upper'}};
+  try{
+    assert.equal(tokenVisible(token),false);
+    canvas.level={id:'ground'};assert.equal(tokenVisible(token),true);
+    token.document.isSecret=true;assert.equal(tokenVisible(token),false);
+    token.document.isSecret=false;token.isFilteredOut=true;assert.equal(tokenVisible(token),false);
+    token.isFilteredOut=false;assert.equal(tokenVisible(token),true);
+  }finally{delete globalThis.canvas;}
+});
