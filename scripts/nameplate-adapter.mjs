@@ -1,4 +1,4 @@
-import { displayObjectVisible } from "./visibility.mjs";
+import { displayObjectVisible, tokenVisible } from "./visibility.mjs";
 
 const identities = new WeakMap();
 let nextIdentity = 1;
@@ -91,7 +91,7 @@ export function measureNameplates(token) {
 
 /** Cached comparison uses local properties; it does not regenerate text textures. */
 export function nameplateSignature(token) {
-  const signature = [token.w, token.h, token.isVisible, token.document?.hidden, token.document?.disposition];
+  const signature = [token.w, token.h, tokenVisible(token), token.document?.hidden, token.document?.disposition];
   const plates = [token.nameplate, ...(integrationActive() && Array.isArray(token.nameplates) ? token.nameplates : [])];
   for (const plate of plates) {
     if (!plate || plate.destroyed) { signature.push(0); continue; }
