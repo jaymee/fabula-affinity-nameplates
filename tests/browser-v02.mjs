@@ -15,10 +15,13 @@ const settle = async (condition = () => true) => {
 };
 try {
   assert(globalThis.PIXI, "PIXI CDN did not load");
+  document.querySelector("h1").textContent += ` · Foundry ${new URLSearchParams(location.search).get("generation") ?? 14}`;
   const { MODULE_ID, ELEMENTS } = await import("../scripts/constants.mjs");
   const { boundsInToken, unionBounds } = await import("../scripts/nameplate-adapter.mjs");
   const { settingDefinitions, normalizeSettings } = await import("../scripts/settings.mjs");
   const { iconURL, renderIcon } = await import("../scripts/icons.mjs");
+  const generation = Number(new URLSearchParams(location.search).get("generation") ?? 14);
+  assert([13,14].includes(generation), "Choose generation=13 or generation=14");
   const callbacks = new Map();
   globalThis.Hooks = {
     on(name, fn) { const list = callbacks.get(name) ?? []; list.push({ fn, once: false }); callbacks.set(name, list); },
@@ -32,7 +35,7 @@ try {
   const values = new Map(), definitions = new Map(), registered = new Map();
   globalThis.CONFIG = { defaultFontFamily: "Arial", FU: { studyRoll: { core: [10,13,16], revised: [7,10,13] } } };
   globalThis.game = {
-    user: { id:"gm", isGM: true }, users:{activeGM:{id:"gm"},get:id=>({id,isGM:id==="gm"})}, actors: [], version: "13.facade", release: { generation: 13 }, system: { id: "projectfu", version: "4.16.3" },
+    user: { id:"gm", isGM: true }, users:{activeGM:{id:"gm"},get:id=>({id,isGM:id==="gm"})}, actors: [], version: `${generation}.facade`, release: { generation }, system: { id: "projectfu", version: generation === 14 ? "5.0.1" : "4.16.3" },
     i18n: { localize: key => key },
     modules: new Map([[MODULE_ID, { version: "0.3.0" }], ["token-nameplates", { active: true, version: "fixture" }], ["barbrawl", { active: true, version: "1.9.0-fixture" }]]),
     settings: {
@@ -141,6 +144,19 @@ try {
   });
   await check("external custom stacks are measured instead of hidden core text", () => {
     const b = boundsInToken(custom.nameplates[1], custom), sub = bounds(custom); near(sub.y, b.y+b.height+4, "Custom gap");
+  });
+  await check("scene levels and secret or filtered tokens hide affinities independently of names", () => {
+    const visible = () => labels(first).some(label=>label.visible);
+    first.document.isSecret = true; Hooks.callAll("refreshToken",first); assert(!visible(),"Secret token leaked affinities");
+    first.document.isSecret = false; first.isFilteredOut = true; Hooks.callAll("refreshToken",first); assert(!visible(),"Filtered token leaked affinities");
+    first.isFilteredOut = false;
+    if (generation === 14) {
+      canvas.level = {id:"upper"}; first.document.includedInLevel = level => level.id === "lower";
+      Hooks.callAll("refreshToken",first); assert(!visible(),"Out-of-level indicator showed affinities");
+      canvas.level = {id:"lower"}; Hooks.callAll("refreshToken",first); assert(visible(),"Returning to the token level did not restore affinities");
+      delete canvas.level; delete first.document.includedInLevel;
+    }
+    Hooks.callAll("refreshToken",first); assert(visible(),"Normal token did not restore affinities");
   });
   await check("Never Displayed token names do not hide affinities", async () => {
     first.nameplate.visible = false; Hooks.callAll("refreshToken", first);
