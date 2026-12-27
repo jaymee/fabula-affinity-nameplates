@@ -7,6 +7,10 @@ export function displayObjectVisible(object) {
 }
 
 export function tokenVisible(token, user = globalThis.game?.user) {
-  return !!token && !token.destroyed && token.isVisible !== false &&
-    !(token.document?.hidden && !user?.isGM) && displayObjectVisible(token);
+  if (!token || token.destroyed || token.isVisible === false || token.isFilteredOut === true ||
+      token.document?.isSecret === true || (token.document?.hidden && !user?.isGM) || !displayObjectVisible(token)) return false;
+  // V14 can retain an out-of-level token as a location indicator. Its affinity
+  // plate belongs only on a level which actually includes the token.
+  const level = globalThis.canvas?.level;
+  return !level || typeof token.document?.includedInLevel !== "function" || token.document.includedInLevel(level) !== false;
 }
