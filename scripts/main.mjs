@@ -11,7 +11,7 @@ const publisher = new GMRevealPublisher();
 
 Hooks.once("init", () => {
   registerSettings(() => manager?.refreshAllOverlays({ settingsChanged: true }));
-  if (game.system.id !== "projectfu" || Number(game.release.generation) !== 13) return;
+  if (game.system.id !== "projectfu" || ![13, 14].includes(Number(game.release.generation))) return;
   manager = new OverlayManager();
   game.modules.get(MODULE_ID).api = Object.freeze({
     refresh: () => manager.refreshAllOverlays({ settingsChanged: true }),
@@ -20,7 +20,7 @@ Hooks.once("init", () => {
 });
 
 Hooks.once("ready", async () => {
-  if (!manager) ui.notifications.warn(localize("unsupported", "Affinity Nameplates requires Foundry VTT 13 and Project FU."));
+  if (!manager) ui.notifications.warn(localize("unsupported", "Affinity Nameplates requires Foundry VTT 13 or 14 and Project FU."));
   syncSettingsVisibility();
   if (manager && isPublisher()) {
     await migrateWorldStyles();
