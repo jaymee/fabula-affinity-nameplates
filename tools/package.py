@@ -19,7 +19,7 @@ def translation_exists(path):
     return isinstance(value, str)
 
 assert manifest["id"] == "fabula-affinity-nameplates"
-assert all(str(value) == "13" for value in manifest["compatibility"].values())
+assert manifest["compatibility"] == {"minimum": "13", "verified": "14", "maximum": "14"}
 for name in manifest["esmodules"] + [lang["path"] for lang in manifest["languages"]] + [manifest["readme"], manifest["license"]]:
     assert (ROOT / name).is_file(), "Missing manifest path: " + name
 
