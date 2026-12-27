@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Existing version tag to publish
+        description: Version tag matching module.json (created if missing)
         required: true
         type: string
 permissions:
@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.tag || github.ref_name }}
+          ref: ${{ github.event_name == 'workflow_dispatch' && 'main' || github.ref_name }}
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -31,4 +31,4 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
-        run: gh release create "$RELEASE_TAG" dist/*.zip dist/*.sha256 dist/module.json dist/manifest.json --title "$RELEASE_TAG" --generate-notes
+        run: gh release create "$RELEASE_TAG" dist/*.zip dist/*.sha256 dist/module.json dist/manifest.json --target "$GITHUB_SHA" --title "$RELEASE_TAG" --generate-notes
