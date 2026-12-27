@@ -1,6 +1,6 @@
 # Fabula Ultima Affinity Nameplates
 
-A Foundry VTT **Version 13** module for **Project FU** (`projectfu`). Version **0.4.1** displays the supplied elemental icons alongside **VU**, **AB**, **IM**, or **RS**, with live updates and per-token visibility.
+A Foundry VTT **Versions 13 and 14** module for **Project FU** (`projectfu`). Version **0.5.0** displays the supplied elemental icons alongside **VU**, **AB**, **IM**, or **RS**, with live updates and per-token visibility.
 
 ## Install or update
 
@@ -84,8 +84,8 @@ A GM must be connected to publish new values. Already published snapshots persis
 
 ## Requirements
 
-- Foundry VTT **13**.
-- Project FU **4.16.3** or a later V13 release using the same affinity data and icons.
+- Foundry VTT **14** with Project FU **5.0.0 or later**.
+- Foundry VTT **13** remains supported with Project FU **4.16.3** or a compatible V13 release.
 
 ## Attribution and references
 
@@ -93,7 +93,7 @@ Software is MIT licensed. Icons are loaded from the installed Project FU system 
 
 Project FU describes itself as an independent, unofficial implementation. This module is independent and is not affiliated with Need Games or Rooster Games.
 
-- [Foundry V13 Token API](https://foundryvtt.com/api/v13/classes/foundry.canvas.placeables.Token.html)
-- [Foundry V13 TokenConfig API](https://foundryvtt.com/api/v13/classes/foundry.applications.sheets.TokenConfig.html)
+- [Foundry V14 Token API](https://foundryvtt.com/api/v14/classes/foundry.canvas.placeables.Token.html)
+- [Foundry V14 TokenConfig API](https://foundryvtt.com/api/v14/classes/foundry.applications.sheets.TokenConfig.html)
 - [Project FU v4.16.3](https://github.com/League-of-Fabulous-Developers/FoundryVTT-Fabula-Ultima/tree/v4.16.3)
 - Fabula Ultima Core Rulebook, p. 92 and the Study action; applicable publisher errata.
