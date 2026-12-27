@@ -1,6 +1,6 @@
 {
   "FAN": {
-    "unsupported": "Affinity Nameplates requires Foundry VTT 13 and the Project FU system.",
+    "unsupported": "Affinity Nameplates requires Foundry VTT 13 or 14 and the Project FU system.",
     "settings": {
       "fontFamily": {
         "name": "Font: Family",
