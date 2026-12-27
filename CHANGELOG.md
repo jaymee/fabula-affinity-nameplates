@@ -1,3 +1,9 @@
+# 0.5.0
+
+- Add Foundry VTT 14 support with Project FU 5.x; retain Foundry VTT 13 support.
+- Respect V14 scene-level inclusion, secret tokens, and placeable filtering when showing affinity plates.
+- Keep existing GM reveal selections, prototype defaults, and world styling settings.
+
 # 0.4.1
 
 - Show full element names in the GM reveal controls.
